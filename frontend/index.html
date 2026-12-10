@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Churn Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Churn Predictor</h1>
+      <p class="subtitle">Telecom customer churn: predictions and model performance</p>
+    </div>
+    <div id="model-badge" class="model-badge">Loading model…</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="predict" role="tab">Predict</button>
+    <button class="tab" data-tab="performance" role="tab">Model performance</button>
+    <button class="tab" data-tab="insights" role="tab">Data insights</button>
+    <button class="tab" data-tab="history" role="tab">Recent predictions</button>
+  </nav>
+
+  <main>
+    <!-- Predict -->
+    <section id="tab-predict" class="panel active">
+      <div class="predict-layout">
+        <form id="customer-form" class="card" novalidate>
+          <div class="form-header">
+            <h2>Customer details</h2>
+            <div class="presets">
+              <button type="button" class="ghost" data-preset="risky">High-risk example</button>
+              <button type="button" class="ghost" data-preset="loyal">Loyal example</button>
+            </div>
+          </div>
+          <div id="form-fields"></div>
+          <p id="form-error" class="error" hidden></p>
+          <button type="submit" class="primary" id="submit-btn">Predict churn</button>
+        </form>
+
+        <aside id="result" class="card result empty">
+          <h2>Prediction</h2>
+          <p class="muted">Fill in the form and press <strong>Predict churn</strong>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Performance -->
+    <section id="tab-performance" class="panel">
+      <div class="card">
+        <h2>Final model on the held-out test set</h2>
+        <p class="muted" id="selection-text"></p>
+        <div id="test-metrics" class="metric-grid"></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Confusion matrix (test set)</h3>
+          <div id="confusion" class="confusion"></div>
+          <p class="muted small">Rows are what actually happened, columns are what the model predicted.</p>
+        </div>
+        <div class="card">
+          <h3>Most influential features</h3>
+          <div id="importance"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Model comparison (validation set, threshold 0.5)</h3>
+        <div class="table-wrap"><table id="comparison"></table></div>
+      </div>
+      <div class="figure-grid">
+        <figure class="card"><img src="/figures/roc_curves.png" alt="ROC curves for all models"><figcaption>ROC curves: the further towards the top-left, the better the model ranks churners above non-churners.</figcaption></figure>
+        <figure class="card"><img src="/figures/threshold_tradeoff.png" alt="Precision and recall versus threshold"><figcaption>Raising the threshold flags fewer customers: precision goes up, recall goes down.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section id="tab-insights" class="panel">
+      <div class="figure-grid">
+        <figure class="card"><img src="/figures/eda_target_distribution.png" alt="Class balance"><figcaption>About 1 in 4 customers churn, so the classes are imbalanced.</figcaption></figure>
+        <figure class="card"><img src="/figures/eda_correlations.png" alt="Correlation heatmap"><figcaption>Longer tenure goes with less churn; higher monthly charges with more.</figcaption></figure>
+        <figure class="card wide"><img src="/figures/eda_categorical_churn_rates.png" alt="Churn rate by category"><figcaption>Month-to-month contracts, fiber internet, electronic checks and missing support services stand out.</figcaption></figure>
+        <figure class="card wide"><img src="/figures/eda_numeric_distributions.png" alt="Numeric distributions"><figcaption>Churners are concentrated in the first months of tenure.</figcaption></figure>
+        <figure class="card wide"><img src="/figures/eda_tenure_contract.png" alt="Tenure by contract"><figcaption>Within every contract type, churners have shorter tenure.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="tab-history" class="panel">
+      <div class="card">
+        <div class="form-header">
+          <h2>Recent predictions</h2>
+          <button type="button" class="ghost" id="refresh-history">Refresh</button>
+        </div>
+        <div class="table-wrap"><table id="history"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>API docs at <a href="/docs">/docs</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
