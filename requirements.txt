@@ -1,11 +1,13 @@
-pandas>=2.2
-numpy>=1.26
-scikit-learn>=1.5
-matplotlib>=3.8
-seaborn>=0.13
-joblib>=1.4
-fastapi>=0.110
-uvicorn[standard]>=0.29
-pytest>=8.0
-httpx>=0.27
-tabulate>=0.9
+# Versions the project was developed and tested with.
+# The saved model must be loaded with the same scikit-learn version it was trained with.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
+tabulate==0.10.0
+joblib==1.6.0
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pytest==9.2.0
+httpx==0.29.0

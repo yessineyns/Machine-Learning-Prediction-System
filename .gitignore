@@ -3,5 +3,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 *.egg-info/
-models/*.joblib
+# models/churn_model.joblib is small (a few KB) and committed so the API works right after cloning
 data/predictions.db
