@@ -13,7 +13,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from churn.config import MODEL_PATH, RAW_FEATURES
+from churn.config import CATEGORICAL_FEATURES, MODEL_PATH, RAW_FEATURES
 
 
 def risk_level(probability: float, threshold: float) -> str:
@@ -22,6 +22,18 @@ def risk_level(probability: float, threshold: float) -> str:
     if probability >= threshold / 2:
         return "medium"
     return "low"
+
+
+def describe_feature(name: str, scaled_value: float) -> str:
+    """Human-readable reason, e.g. "Contract: Month-to-month" or "tenure is low".
+
+    Numeric features are standardised, so a negative value means below the
+    training average and a positive value means above it.
+    """
+    for cat in CATEGORICAL_FEATURES:
+        if name.startswith(cat + "_"):
+            return f"{cat}: {name[len(cat) + 1:]}"
+    return f"{name} is {'low' if scaled_value < 0 else 'high'}"
 
 
 class ChurnPredictor:
@@ -69,14 +81,21 @@ class ChurnPredictor:
         model = self.pipeline.named_steps["model"]
         if not hasattr(model, "coef_"):
             return [[] for _ in range(len(X))]
-        transformed = self.pipeline[:-1].transform(X)
+        transformed = np.asarray(self.pipeline[:-1].transform(X))
         names = self.pipeline.named_steps["preprocess"].get_feature_names_out()
-        contributions = np.asarray(transformed) * model.coef_.ravel()
+        contributions = transformed * model.coef_.ravel()
         result = []
-        for row in contributions:
+        for row, values in zip(contributions, transformed):
             order = np.argsort(-row)[:n]
             result.append(
-                [{"feature": str(names[j]), "contribution": round(float(row[j]), 3)}
-                 for j in order if row[j] > 0]
+                [
+                    {
+                        "feature": str(names[j]),
+                        "description": describe_feature(str(names[j]), float(values[j])),
+                        "contribution": round(float(row[j]), 3),
+                    }
+                    for j in order
+                    if row[j] > 0
+                ]
             )
         return result

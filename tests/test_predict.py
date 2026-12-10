@@ -40,6 +40,13 @@ def test_top_factors_for_linear_model(predictor, sample_customer):
         assert all(f["contribution"] > 0 for f in factors)
 
 
+def test_describe_feature():
+    from churn.predict import describe_feature
+    assert describe_feature("Contract_Month-to-month", 1.0) == "Contract: Month-to-month"
+    assert describe_feature("tenure", -1.2) == "tenure is low"
+    assert describe_feature("MonthlyCharges", 0.5) == "MonthlyCharges is high"
+
+
 def test_risk_levels():
     assert risk_level(0.9, 0.5) == "high"
     assert risk_level(0.3, 0.5) == "medium"

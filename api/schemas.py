@@ -51,6 +51,7 @@ class CustomerInput(BaseModel):
 
 class Factor(BaseModel):
     feature: str
+    description: str
     contribution: float
 
 
